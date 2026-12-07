@@ -1,0 +1,169 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=yes"><title>Blood Donation Network</title><style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);--bg:#f1f3f6;--card:#fff;--tx:#14181f;--mut:#5d6672;--bd:#dde2e9;--red:#c1122f;--redbg:#fde7ea;--ok:#13783f;--okbg:#ddf3e5;--warn:#9a5600;--warnbg:#fff0cf;--hd:#16191f;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101318;--card:#1a1f27;--tx:#eef1f5;--mut:#a3adba;--bd:#2e3541;--red:#ff5a6e;--redbg:#3b1a21;--ok:#4cd187;--okbg:#14301f;--warn:#ffb54d;--warnbg:#3a2a10;--hd:#0a0c10;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101318;--card:#1a1f27;--tx:#eef1f5;--mut:#a3adba;--bd:#2e3541;--red:#ff5a6e;--redbg:#3b1a21;--ok:#4cd187;--okbg:#14301f;--warn:#ffb54d;--warnbg:#3a2a10;--hd:#0a0c10;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--hd);z-index:30}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--hd);color:#fff;display:flex;align-items:center;gap:10px;padding:10px 16px}
+header .lg{font-size:26px}header b{flex:1;line-height:1.2;font-size:16px}header small{display:block;font-weight:400;opacity:.75;font-size:13px}
+header button{background:none;border:1px solid #ffffff55;color:#fff;border-radius:10px;padding:8px 12px;font-size:14px;cursor:pointer}
+main{max-width:760px;margin:0 auto;padding:16px}
+h1{font-size:26px;margin:4px 0 4px;line-height:1.2}h2{font-size:20px;margin:22px 0 10px}h3{margin:0;font-size:18px}
+p{margin:6px 0}.mut{color:var(--mut);font-size:15px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin-bottom:12px}
+.grid{display:grid;gap:12px}.g2{grid-template-columns:1fr 1fr}
+@media(min-width:700px){.g4{grid-template-columns:repeat(4,1fr)}.two{grid-template-columns:1fr 1fr;align-items:start}}
+.g4{grid-template-columns:1fr 1fr}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:12px 18px;border:0;border-radius:12px;background:var(--red);color:#fff;font:700 17px/1.2 inherit;cursor:pointer;text-decoration:none;margin:8px 8px 0 0}
+.btn.big{display:flex;width:100%;min-height:68px;font-size:20px;margin:0 0 10px;justify-content:flex-start;padding:14px 20px}
+.btn.ok{background:var(--ok)}.btn.alt{background:var(--bd);color:var(--tx)}.btn.call{background:var(--ok)}.btn.wa{background:#1d7f52}
+:where(button,a,input,select,summary):focus-visible{outline:3px solid #2f7bff;outline-offset:2px}
+.lnk{color:var(--red);font-weight:700;text-decoration:none;white-space:nowrap}
+.kpi{display:flex;gap:12px;align-items:center;margin:0}.kpi .ic{font-size:28px}.kpi b{font-size:30px;display:block;line-height:1}
+.row{display:flex;gap:12px;align-items:center}.row>div{flex:1;min-width:0}
+.bg{flex:none;width:56px;height:56px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:800;font-size:19px}
+.tag{display:inline-block;padding:3px 11px;border-radius:99px;font-size:14px;font-weight:700;background:var(--redbg);color:var(--red)}
+.tag.ok{background:var(--okbg);color:var(--ok)}.tag.w{background:var(--warnbg);color:var(--warn)}
+label{display:block;font-weight:700;margin:14px 0 4px}label small{display:block;font-weight:400;color:var(--mut);font-size:14px}
+input,select{width:100%;min-height:52px;padding:10px 12px;border:2px solid var(--bd);border-radius:12px;background:var(--bg);color:var(--tx);font:inherit}
+.steps{display:flex;gap:4px;margin:12px 0 6px}.steps i{flex:1;height:8px;border-radius:4px;background:var(--bd)}.steps i.d{background:var(--ok)}.steps i.c{background:var(--red)}
+.st{margin:4px 0 0}
+.bars{display:flex;align-items:flex-end;gap:6px;height:150px}.bar{flex:1;text-align:center;font-size:13px;font-weight:700;display:flex;flex-direction:column;justify-content:flex-end;height:100%}.bar i{display:block;border-radius:6px 6px 0 0;background:var(--red);min-height:4px}
+.how{display:grid;gap:10px}.how div{display:flex;gap:12px;align-items:center}.how b{flex:none;width:34px;height:34px;border-radius:50%;background:var(--redbg);color:var(--red);display:grid;place-items:center}
+.amb{display:flex;align-items:center;gap:12px;background:var(--warnbg);color:var(--warn);border-radius:14px;padding:14px 16px;font-weight:700;text-decoration:none;margin-bottom:12px}
+.empty{text-align:center;color:var(--mut);padding:22px}
+.m{display:flex;justify-content:space-between;gap:8px;padding:10px 0;border-top:1px dashed var(--bd)}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--card);border-top:1px solid var(--bd);display:flex;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
+nav button{flex:1;border:0;background:none;color:var(--mut);font:700 13px/1.2 inherit;padding:8px 2px;border-radius:12px;cursor:pointer}
+nav button span{display:block;font-size:26px}nav button.on{color:var(--red);background:var(--redbg)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(100px + env(safe-area-inset-bottom,0px));background:var(--tx);color:var(--bg);padding:12px 18px;border-radius:12px;font-size:16px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:40;max-width:90%;text-align:center}.toast.show{opacity:1}
+.roles .btn.big small{display:block;font-weight:400;opacity:.9;font-size:14px}
+details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.tabs{display:flex;background:var(--bg);border-radius:12px;padding:4px;margin:14px 0 4px}.tabs button{flex:1;min-height:48px;border:0;border-radius:10px;background:none;color:var(--mut);font:700 16px/1.2 inherit;cursor:pointer}.tabs button.on{background:var(--card);color:var(--red);box-shadow:0 1px 3px #0003}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header id="hd"></header><main id="app"></main><nav id="nav"></nav><div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script>
+const GROUPS=["O-","O+","A-","A+","B-","B+","AB-","AB+"];
+const GIVES={"O-":["O-","O+","A-","A+","B-","B+","AB-","AB+"],"O+":["O+","A+","B+","AB+"],"A-":["A-","A+","AB-","AB+"],"A+":["A+","AB+"],"B-":["B-","B+","AB-","AB+"],"B+":["B+","AB+"],"AB-":["AB-","AB+"],"AB+":["AB+"]};
+const CITY={"Guntur":[16.3067,80.4365],"Vijayawada":[16.5062,80.648],"Visakhapatnam":[17.6868,83.2185],"Tirupati":[13.6288,79.4192],"Nellore":[14.4426,79.9865],"Kurnool":[15.8281,78.0373],"Kakinada":[16.9891,82.2475],"Rajahmundry":[17.0005,81.804],"Anantapur":[14.6819,77.6006]};
+const SEED=[["Ravi Teja","O+","Guntur","98480 11111",1,120,92,6],["Sneha Reddy","O-","Vijayawada","98480 22222",1,200,88,4],["Kiran Kumar","A+","Guntur","98480 33333",1,40,75,3],["Lakshmi Devi","O+","Vijayawada","98480 44444",0,150,81,5],["Anil Varma","B+","Visakhapatnam","98480 55555",1,300,95,9],["Pooja Sharma","O+","Tirupati","98480 66666",1,100,70,2],["Harsha Vardhan","AB+","Nellore","98480 77777",1,180,84,4],["Divya Rao","A-","Kakinada","98480 88888",1,95,79,3]];
+const STEPS=["Requested","Notified","Matched","Verified","Completed"];
+const SAY={Requested:"Request sent",Notified:"Donors alerted",Matched:"A donor said yes",Verified:"Hospital confirmed",Completed:"Blood received"};
+const HINT={Requested:"We are looking for donors near you.",Notified:"Nearby donors have been alerted. Please wait for a reply.",Matched:"A donor is coming. You can call the donor now.",Verified:"The hospital confirmed the donation. Please confirm it below.",Completed:"All done. Thank you!"};
+const ROLES={patient:["🚨","Patient or family","I need blood"],donor:["🙋","Donor","I want to give blood"],hospital:["🏥","Hospital","I verify donations"],admin:["📊","Admin","See everything"]};
+const ACCESS={patient:["home","need"],donor:["home","donate"],hospital:["home","hosp"],admin:["home","need","donate","hosp"]};
+const PAGES={home:["🏠","Home"],need:["🚨","Need blood"],donate:["🙋","Donate"],hosp:["🏥","Hospital"]};
+const KEY="bdn_simple_v2";let DB,page="home";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const R=id=>DB.requests.find(x=>x.id===id);
+const dg=p=>String(p).replace(/\D/g,"").slice(-10);
+function save(){try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}}
+function toast(m,ms){const t=$("toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),ms||2600)}
+function dialHint(n){toast("Opening your phone dialer. If it does not open, please dial "+n+" by hand.",6000)}
+function km(a,b){const[p,q]=CITY[a],[r,s]=CITY[b],t=x=>x*Math.PI/180,h=Math.sin(t(r-p)/2)**2+Math.cos(t(p))*Math.cos(t(r))*Math.sin(t(s-q)/2)**2;return Math.round(2*6371*Math.asin(Math.sqrt(h)))}
+const elig=d=>d.days_since_last>=90;
+function matches(r,ex=[]){return DB.donors.filter(d=>GIVES[d.blood_group].includes(r.blood_group)&&d.available&&elig(d)&&!ex.includes(d.id)).map(d=>({id:d.id,name:d.name,blood_group:d.blood_group,city:d.city,km:km(d.city,r.city),reliability:d.reliability})).sort((a,b)=>a.km-b.km||b.reliability-a.reliability)}
+function notify(r,n){const known=DB.notes.filter(x=>x.rid===r.id).map(x=>x.did);matches(r,known).slice(0,n).forEach(m=>DB.notes.push({rid:r.id,did:m.id,state:"pending"}));if(r.status==="Requested"&&DB.notes.some(x=>x.rid===r.id))r.status="Notified"}
+function fresh(){DB={donors:SEED.map((s,i)=>({id:i+1,name:s[0],blood_group:s[1],city:s[2],phone:s[3],available:s[4],days_since_last:s[5],reliability:s[6],donations:s[7]})),requests:[{id:1,patient:"Baby of Sita",blood_group:"O+",urgency:"Critical (now)",city:"Guntur",hospital:"Govt General Hospital",contact:"98490 10101",status:"Requested",accepted_by:null},{id:2,patient:"Mohan Rao",blood_group:"B+",urgency:"Within 24 hours",city:"Visakhapatnam",hospital:"King George Hospital",contact:"98490 20202",status:"Requested",accepted_by:null}],notes:[],rid:3,did:9,role:null,me:1,users:[],uid:null};DB.requests.forEach(r=>notify(r,5))}
+try{DB=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(!DB)fresh();
+seedUsers().then(render).catch(()=>{});
+const opts=(a,s)=>a.map(x=>`<option ${x===s?"selected":""}>${x}</option>`).join("");
+const v=id=>$(id).value.trim();
+const callb=(p,l)=>`<a class="btn call" href="tel:${dg(p)}" onclick="dialHint('${dg(p)}')">📞 ${l||"Call"} ${esc(p)}</a><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/91${dg(p)}">💬 WhatsApp</a>`;
+const mapb=(h,c)=>`<a class="lnk" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((DB.requests.find(x=>x.hospital===h&&x.city===c&&x.ll)||{}).ll||h+" "+c)}">📍 Open map</a>`;
+const urg=u=>`<span class="tag ${u.startsWith("Crit")?"":"w"}">${u.startsWith("Crit")?"🔴 ":"🟡 "}${esc(u)}</span>`;
+function prog(r){const i=STEPS.indexOf(r.status);return`<div class="steps" aria-hidden="true">${STEPS.map((s,k)=>`<i class="${r.status==="Completed"||k<i?"d":k===i?"c":""}"></i>`).join("")}</div><p class="st"><b>Step ${i+1} of 5: ${SAY[r.status]}</b><br><span class="mut">${HINT[r.status]}</span></p>`}
+function head(r){return`<div class="row"><span class="bg">${r.blood_group}</span><div><h3>${esc(r.patient)}</h3><div class="mut">🏥 ${esc(r.hospital)} · 📍 ${esc(r.city)}</div><div style="margin-top:4px">${urg(r.urgency)}</div></div></div>`}
+function A(fn,msg){fn();save();if(msg)toast(msg);render()}
+function go(p){page=p;render();scrollTo(0,0)}
+
+function home(){
+  const rd=DB.donors.filter(d=>d.available&&elig(d)).length,open=DB.requests.filter(r=>r.status!=="Completed"),done=DB.requests.length-open.length,max=Math.max(1,...GROUPS.map(g=>DB.donors.filter(d=>d.blood_group===g).length));
+  const acc=ACCESS[DB.role],kpi=(ic,n,l)=>`<div class="card kpi"><span class="ic">${ic}</span><div><b>${n}</b><span class="mut">${l}</span></div></div>`;
+  const list=open.slice().reverse().map(r=>`<div class="card">${head(r)}${prog(r)}<p>${mapb(r.hospital,r.city)}</p></div>`).join("");
+  return`<h1>Hello! What do you want to do?</h1><p class="mut">Tap a big button to start.</p><div style="margin-top:12px">
+  ${acc.includes("need")?`<button class="btn big" onclick="go('need')">🚨 I need blood</button>`:""}
+  ${acc.includes("donate")?`<button class="btn big ok" onclick="go('donate')">🙋 I want to give blood</button>`:""}
+  ${acc.includes("hosp")?`<button class="btn big alt" onclick="go('hosp')">🏥 Verify a donation</button>`:""}</div>
+  <a class="amb" href="tel:108" onclick="dialHint('108')"><span style="font-size:28px">🚑</span><span>Emergency? Tap to call ambulance 108<small style="display:block;font-weight:400">Dialer not opening? Please dial 108 on your phone.</small></span></a>
+  <div class="grid g4">${kpi("🙋",rd,"Donors ready now")}${kpi("🩸",open.length,"People waiting for blood")}${kpi("✅",done,"Requests completed")}${kpi("👥",DB.donors.length,"Registered donors")}</div>
+  <h2>Blood needed right now</h2>${list||`<div class="card empty">No one is waiting right now. 🎉</div>`}
+  <h2>Donors by blood group</h2><div class="card"><div class="bars">${GROUPS.map(g=>{const n=DB.donors.filter(d=>d.blood_group===g).length;return`<div class="bar"><span>${n}</span><i style="height:${n/max*100}%"></i>${g}</div>`}).join("")}</div></div>
+  <h2>How it works</h2><div class="card how"><div><b>1</b>Patient family sends a blood request with place and phone number.</div><div><b>2</b>We find healthy donors with the right blood group, nearby.</div><div><b>3</b>A donor says yes, the hospital checks, and the patient gets blood.</div></div>
+  ${DB.role==="admin"?`<button class="btn alt" onclick="if(confirm('Reset all demo data?'))A(()=>{const u=DB.users,i=DB.uid,r=DB.role;fresh();DB.users=u;DB.uid=i;DB.role=r},'Demo reset')">Reset demo data</button>`:""}
+  <p class="mut" style="margin-top:14px">This is a demo with sample data. Phone numbers are not real.</p>`}
+
+function need(){
+  const form=`<div class="card"><h2 style="margin-top:0">Ask for blood</h2>
+  <label>Patient name<small>Who needs the blood?</small></label><input id="rn" placeholder="Example: Ramesh">
+  <label>Your phone number<small>The donor and hospital will call this number</small></label><input id="rc" inputmode="tel" placeholder="10-digit number">
+  <label>Blood group needed</label><select id="rg">${opts(GROUPS,"O+")}</select>
+  <label>How urgent?</label><select id="ru">${opts(["Critical (now)","Within 24 hours","Planned"])}</select>
+  <label>City or town</label><select id="rcity">${opts(Object.keys(CITY),"Guntur")}</select>
+  <label>Hospital name<small>Where the blood is needed</small></label><input id="rh" placeholder="Example: Govt General Hospital">
+  <button class="btn alt" style="width:100%;margin:14px 0 0" onclick="getLoc()">📍 Save exact hospital location</button><p id="ls" class="mut">Stand at the hospital and tap this for a perfect map pin. Optional.</p><button class="btn" style="width:100%" onclick="newReq()">🔎 Find donors near me</button></div>`;
+  const list=DB.requests.slice().reverse().map(r=>{const acc=DB.donors.find(d=>d.id===r.accepted_by);
+  return`<div class="card">${head(r)}${prog(r)}<p class="mut">📞 Your contact: ${esc(r.contact)} · ${mapb(r.hospital,r.city)}</p>
+  ${acc?`<div class="card" style="background:var(--okbg);margin:10px 0 0"><b>✅ ${esc(acc.name)} will donate</b><div class="mut">📍 From ${esc(acc.city)} · ${km(acc.city,r.city)} km away</div>${callb(acc.phone,"Call donor")}</div>`:`<p class="mut" style="margin-top:10px">${DB.notes.filter(x=>x.rid===r.id).length} donor(s) alerted. Closest donors:</p>${matches(r).slice(0,4).map(m=>`<div class="m"><span>${esc(m.name)} <span class="tag">${m.blood_group}</span></span><span class="mut">📍 ${m.city} · ${m.km} km</span></div>`).join("")||`<div class="empty">No donor found yet. We will keep looking.</div>`}<p class="mut">The donor’s phone number appears here after they say yes.</p>`}
+  ${r.status==="Verified"?`<button class="btn ok" onclick="A(()=>{const r=R(${r.id});r.status='Completed';const d=DB.donors.find(x=>x.id===r.accepted_by);d.reliability=Math.min(100,d.reliability+4);d.donations++;d.days_since_last=0},'Thank you! Request completed')">✅ Yes, I received the blood</button>`:""}</div>`}).join("");
+  return`<div class="grid two">${form}<div>${list||`<div class="card empty">Your requests will show here.</div>`}</div></div>`}
+
+function donate(){
+  const d=DB.donors.find(x=>x.id===DB.me);
+  const sel=`<div class="card"><label style="margin-top:0">Who are you?<small>Demo: pick a donor profile</small></label><select onchange="DB.me=+this.value;render()">${DB.donors.map(x=>`<option value="${x.id}" ${x.id===DB.me?"selected":""}>${esc(x.name)} (${x.blood_group}, ${x.city})</option>`).join("")}</select></div>`;
+  let mid="";
+  if(d){const n=DB.requests.filter(r=>DB.notes.some(x=>x.rid===r.id&&x.did===d.id&&x.state!=="declined"));
+    mid=`<div class="card"><div class="row"><span class="bg">${d.blood_group}</span><div><h3>${esc(d.name)}</h3><div class="mut">📍 ${d.city} · 📞 ${esc(d.phone)}</div><div class="mut">${d.donations} donations · Trust score ${d.reliability}/100</div></div></div>
+    <p style="margin-top:10px"><span class="tag ${elig(d)?"ok":"w"}">${elig(d)?"✔ Healthy to donate":"⏳ Can donate again in "+(90-d.days_since_last)+" days"}</span></p>
+    <button class="btn ${d.available?"ok":"alt"}" style="width:100%" onclick="A(()=>{DB.donors.find(x=>x.id===DB.me).available=${d.available?0:1}})">${d.available?"🟢 I am available (tap to pause)":"⚪ I am not available (tap to turn on)"}</button></div>
+    <h2>🔔 Requests for you</h2>`+(n.map(r=>{const mine=r.accepted_by===d.id;return`<div class="card">${head(r)}<p class="mut">📍 ${km(d.city,r.city)} km from you · ${mapb(r.hospital,r.city)}</p>
+    ${mine?`<span class="tag ok">You said yes</span>${prog(r)}<p><b>Patient contact:</b></p>${callb(r.contact,"Call patient")}`:r.accepted_by?`<p class="mut">Another donor already said yes. Thank you for being ready!</p>`:`<button class="btn ok" onclick="A(()=>{const r=R(${r.id});r.accepted_by=${d.id};r.status='Matched';DB.notes.find(x=>x.rid===r.id&&x.did===${d.id}).state='accepted'},'Thank you! Please call the patient')">👍 Yes, I will donate</button><button class="btn alt" onclick="A(()=>{const r=R(${r.id});DB.notes.find(x=>x.rid===r.id&&x.did===${d.id}).state='declined';notify(r,1)},'No problem. We will ask others')">Not now</button>`}</div>`}).join("")||`<div class="card empty">No requests for you right now.</div>`)}
+  const reg=`<details class="card"><summary>➕ Register a new donor</summary><label>Name</label><input id="dn"><label>Phone number</label><input id="dp" inputmode="tel">
+  <label>Blood group</label><select id="dg">${opts(GROUPS,"O+")}</select><label>City or town</label><select id="dc">${opts(Object.keys(CITY),"Guntur")}</select>
+  <label>Days since last donation<small>Type 365 if never donated</small></label><input id="dl" type="number" value="365"><button class="btn" style="width:100%" onclick="newDonor()">Register me</button></details>`;
+  return`<div class="grid two"><div>${sel}${mid}</div>${reg}</div>`}
+
+function hosp(){
+  const l=DB.requests.filter(r=>r.accepted_by);
+  return`<h1>Hospital desk</h1><p class="mut">Check the donor, then confirm the donation.</p>`+(l.map(r=>{const d=DB.donors.find(x=>x.id===r.accepted_by);return`<div class="card">${head(r)}${prog(r)}
+  <p><b>Donor:</b> ${esc(d.name)} · ${d.blood_group} · 📍 ${d.city}</p>${callb(d.phone,"Call donor")}<p><b>Patient contact:</b></p>${callb(r.contact,"Call patient")}
+  ${r.status==="Matched"?`<button class="btn" style="width:100%;margin-top:14px" onclick="A(()=>{R(${r.id}).status='Verified'},'Donation verified')">✔ Donation done. Confirm now</button>`:""}</div>`}).join("")||`<div class="card empty">No donor has said yes yet. Create a request, then say yes as a donor.</div>`)}
+
+async function newReq(){const c=dg(v("rc"));if(!v("rn"))return toast("Please type the patient name");if(c.length<10)return toast("Please type a 10-digit phone number");
+  A(()=>{const r={id:DB.rid++,patient:v("rn"),blood_group:v("rg"),urgency:v("ru"),city:v("rcity"),hospital:v("rh")||"Nearby hospital",contact:v("rc"),ll:window.myLL||null,status:"Requested",accepted_by:null};DB.requests.push(r);notify(r,5)},"Request sent. Donors are alerted")}
+function getLoc(){if(!navigator.geolocation)return toast("Location is not available here");navigator.geolocation.getCurrentPosition(p=>{window.myLL=p.coords.latitude.toFixed(5)+","+p.coords.longitude.toFixed(5);$("ls").textContent="✅ Exact location saved"},()=>toast("Please allow location access"))}
+function newDonor(){if(!v("dn"))return toast("Please type your name");if(dg(v("dp")).length<10)return toast("Please type a 10-digit phone number");
+  A(()=>{const d={id:DB.did++,name:v("dn"),blood_group:v("dg"),city:v("dc"),phone:v("dp"),available:1,days_since_last:+v("dl")||365,reliability:70,donations:0};DB.donors.push(d);DB.me=d.id},"You are registered. Thank you!")}
+let tab="login";
+const DEMO=[["Admin","admin@bdn.com","admin123"],["Donor","donor@bdn.com","donor123"],["Patient or family","receiver@bdn.com","receiver123"],["Hospital","hospital@bdn.com","hospital123"]];
+function fb(p){let a=0xdeadbeef,b=0x41c6ce57;const s="bdn:"+p;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);return"f:"+(4294967296*(2097151&b)+(a>>>0)).toString(16)}
+async function hash(p){try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("bdn:"+p));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}catch(e){return fb(p)}}
+async function seedUsers(){if(DB.users&&DB.users.length)return;DB.users=[];const S=[["Admin","admin@bdn.com","admin123","admin",null],["Ravi Teja","donor@bdn.com","donor123","donor",1],["Receiver Demo","receiver@bdn.com","receiver123","patient",null],["City Hospital","hospital@bdn.com","hospital123","hospital",null]];for(const u of S)DB.users.push({id:DB.users.length+1,name:u[0],email:u[1],ph:await hash(u[2]),role:u[3],donor_id:u[4]});save()}
+async function doLogin(){try{await seedUsers();const e=v("le").toLowerCase(),u=DB.users.find(x=>x.email===e);const ph=await hash($("lp").value);if(!u||(u.ph!==ph&&u.ph!==fb($("lp").value)))return toast("Wrong email or password");A(()=>{DB.uid=u.id;DB.role=u.role;if(u.donor_id)DB.me=u.donor_id;page="home"},"Welcome, "+u.name)}catch(x){toast("Login is not available in this browser")}}
+async function doRegister(){try{await seedUsers();const e=v("ae").toLowerCase(),role=v("ar"),pw=$("ap").value;if(!v("an")||!e.includes("@")||pw.length<6)return toast("Enter your name, a valid email and a password of 6 or more characters");if(DB.users.some(x=>x.email===e))return toast("This email is already registered");if(role==="donor"&&dg(v("aph")).length<10)return toast("Please type a 10-digit phone number");const ph=await hash(pw);A(()=>{let did=null;if(role==="donor"){did=DB.did++;DB.donors.push({id:did,name:v("an"),blood_group:v("ag"),city:v("ac"),phone:v("aph"),available:1,days_since_last:+v("al")||365,reliability:70,donations:0});DB.me=did}const id=DB.users.length+1;DB.users.push({id,name:v("an"),email:e,ph,role,donor_id:did});DB.uid=id;DB.role=role;page="home"},"Account created. Welcome!")}catch(x){toast("Sign up is not available in this browser")}}
+function logout(){A(()=>{DB.uid=null;DB.role=null;page="home";tab="login"},"You are logged out")}
+function fill(e,p){$("le").value=e;$("lp").value=p}
+function setTab(t){tab=t;render()}
+function regExtra(){$("dx").style.display=$("ar").value==="donor"?"block":"none"}
+function authView(){
+  const f=tab==="login"?`<label>Email</label><input id="le" type="email" autocomplete="username"><label>Password</label><input id="lp" type="password" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()"><button class="btn" style="width:100%;margin-top:16px" onclick="doLogin()">🔐 Login</button><p class="mut" style="margin-top:18px">Demo accounts. Tap one to fill the boxes:</p>${DEMO.map(d=>`<button class="btn alt" style="width:100%;justify-content:flex-start" onclick="fill('${d[1]}','${d[2]}')">${d[0]}</button>`).join("")}`:
+  `<label>Full name</label><input id="an"><label>Email</label><input id="ae" type="email"><label>Password<small>6 or more characters</small></label><input id="ap" type="password" autocomplete="new-password"><label>I am a</label><select id="ar" onchange="regExtra()"><option value="donor">Donor</option><option value="patient">Patient or family</option><option value="hospital">Hospital</option></select>
+  <div id="dx"><label>Blood group</label><select id="ag">${opts(GROUPS,"O+")}</select><label>City or town</label><select id="ac">${opts(Object.keys(CITY),"Guntur")}</select><label>Phone number</label><input id="aph" inputmode="tel"><label>Days since last donation<small>Type 365 if never donated</small></label><input id="al" type="number" value="365"></div>
+  <button class="btn" style="width:100%;margin-top:16px" onclick="doRegister()">Create account</button>`;
+  return`<div class="card"><h1 style="text-align:center">Welcome</h1><p class="mut" style="text-align:center">Login to continue.</p><div class="tabs"><button class="${tab==="login"?"on":""}" onclick="setTab('login')">Login</button><button class="${tab==="register"?"on":""}" onclick="setTab('register')">Register</button></div>${f}</div>`}
+
+function render(){
+  if(!DB.role||!DB.uid){$("hd").innerHTML=`<span class="lg">🩸</span><b>Blood Donation Network<small>Right donor. Right patient. Right time.</small></b>`;$("nav").style.display="none";
+    $("app").innerHTML=authView();if(tab==="register")regExtra();return}
+  $("nav").style.display="";const acc=ACCESS[DB.role];if(!acc.includes(page))page="home";
+  $("hd").innerHTML=`<span class="lg">🩸</span><b>Blood Donation Network<small>${esc((DB.users.find(x=>x.id===DB.uid)||{}).name||"")} · ${ROLES[DB.role][1]}</small></b><button onclick="logout()">🚪 Logout</button>`;
+  $("nav").innerHTML=acc.map(k=>`<button class="${k===page?"on":""}" onclick="go('${k}')"${k===page?' aria-current="page"':""}><span>${PAGES[k][0]}</span>${PAGES[k][1]}</button>`).join("");
+  $("app").innerHTML={home,need,donate,hosp}[page]()}
+render();
+</script></body></html>
